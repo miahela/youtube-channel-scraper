@@ -8,7 +8,7 @@ The API and browser steps are separate scripts. Their existing playlist matching
 
 ![Successful five-video metadata test, with playlist collection disabled and exit code 0](docs/screenshot.png)
 
-The image renders terminal output from the user's live test on 2026-10-29, checked against the saved CSV. See the [terminal excerpt](docs/live-run.txt) and [run details](docs/live-run.json). This is a metadata-only run, not a demonstration of playlist or chapter collection.
+The image renders terminal output from a live test on 2026-10-29, checked against the saved CSV. See the [terminal excerpt](docs/live-run.txt) and [run details](docs/live-run.json). This is a metadata-only run, not a demonstration of playlist or chapter collection.
 
 ### Live test result
 
@@ -143,7 +143,7 @@ The example `.env` explicitly sets the base chapter path. If you change the outp
 
 The [video metadata sample](samples/videos.csv) contains **8 distinct videos** from a historical export. It uses the current CSV column names; descriptions are shortened to 200 characters to keep it small. It is an output-format example, not a new live run. See [sample notes](samples/README.md).
 
-The full channel dataset and repeated intermediate exports were copied to a hash-verified backup outside the repo before removal from the working tree. They are no longer part of the current project files. Git history has not been rewritten. New runs write into ignored output folders and do not overwrite the sample.
+New runs write into ignored output folders and do not overwrite the sample.
 
 ## Errors and current limits
 
