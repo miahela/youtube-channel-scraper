@@ -17,6 +17,14 @@ from config import load_settings
 
 
 def get_channel_id(youtube, username):
+    # Search can rank a lookalike first, so an @handle is looked up exactly.
+    if username.startswith("@"):
+        response = youtube.channels().list(forHandle=username, part="id").execute()
+        items = response.get("items", [])
+        if not items:
+            raise ValueError(f"Channel '{username}' not found.")
+        return items[0]["id"]
+
     response = (
         youtube.search()
         .list(q=username, type="channel", part="snippet", maxResults=1)

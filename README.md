@@ -79,7 +79,7 @@ Keep `.env` private. Existing environment variables override `.env`, which is lo
 python video_scraper.py
 ```
 
-Writes `output/combined_video_data.csv`. The script first collects playlist membership, then searches for videos and retrieves details. Check the printed channel ID: channel selection uses the first search match, not an exact handle lookup.
+Writes `output/combined_video_data.csv`. The script first collects playlist membership, then searches for videos and retrieves details. Use the channel's `@handle` for an exact match. A plain channel name uses the first search result, so check the printed channel ID.
 
 For a small first test, set `YOUTUBE_MAX_VIDEOS=5` and `YOUTUBE_INCLUDE_PLAYLISTS=false`. This skips playlist requests and leaves the CSV's playlist fields empty intentionally. The limit counts distinct candidate IDs, including unavailable videos whose details return no rows, so an export can contain fewer than five videos.
 

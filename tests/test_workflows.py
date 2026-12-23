@@ -55,6 +55,19 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(rows[0]["View Count"], "42")
         self.assertEqual(youtube.videos().list().execute.call_count, 2)
 
+    def test_handle_lookup_uses_the_exact_handle_not_the_top_search_result(self):
+        for module in (video_scraper, playlist_scraper):
+            with self.subTest(module=module.__name__):
+                youtube = Mock()
+                youtube.search().list().execute.return_value = {"items": [{"id": {"channelId": "lookalike"}}]}
+                youtube.channels().list().execute.return_value = {"items": [{"id": "exact"}]}
+                self.assertEqual(module.get_channel_id(youtube, "@fixture"), "exact")
+                youtube.channels().list.assert_called_with(forHandle="@fixture", part="id")
+                self.assertEqual(module.get_channel_id(youtube, "fixture name"), "lookalike")
+                youtube.channels().list().execute.return_value = {}
+                with self.assertRaises(ValueError):
+                    module.get_channel_id(youtube, "@missing")
+
     def test_api_exports_use_configured_folder(self):
         for module, action, filename, helpers, row in [
             (video_scraper, "scrape_channel", "combined_video_data.csv",
